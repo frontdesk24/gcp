@@ -1,0 +1,22 @@
+#!/bin/sh
+# Runs the full test suite before git push. Install with: npm run setup:hooks
+set -e
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+echo "pre-push: running tests (backend + frontend)..."
+
+if [ ! -d "node_modules" ]; then
+  echo "pre-push: node_modules missing — run 'npm install' at repo root"
+  exit 1
+fi
+
+if [ ! -d "fe/node_modules" ]; then
+  echo "pre-push: fe/node_modules missing — run 'npm install' in fe/"
+  exit 1
+fi
+
+npm run test:all
+
+echo "pre-push: all tests passed."

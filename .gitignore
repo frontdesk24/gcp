@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# AI assistants & local agent tooling (do not commit)
+.claude/
+.cursor/
+.continue/
+.windsurf/
+.aider*
+.copilot/
